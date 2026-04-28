@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenArt × Meta Ads — Targeting Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,400&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0a;
+    --paper: #f5f1e8;
+    --paper-warm: #ede6d3;
+    --rule: #1a1a1a;
+    --accent: #ff3d00;
+    --accent-soft: #ffe5d9;
+    --highlight: #fff45a;
+    --muted: #6b6357;
+    --slate: #2a2a2a;
+    --green: #2d5016;
+    --max-w: 1320px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Subtle paper grain */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.04;
+    z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  [lang="zh"] {
+    font-family: 'Noto Serif SC', 'Inter', serif;
+  }
+
+  /* ============ NAV ============ */
+  nav {
+    position: sticky;
+    top: 0;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+    z-index: 100;
+    padding: 14px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 18px;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-mark {
+    width: 28px;
+    height: 28px;
+    background: var(--ink);
+    color: var(--paper);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .nav-links a {
+    color: var(--ink);
+    text-decoration: none;
+    padding-bottom: 2px;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+
+  .nav-links a:hover { border-bottom-color: var(--accent); }
+
+  .lang-toggle {
+    display: flex;
+    border: 1px solid var(--ink);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  .lang-toggle button {
+    background: var(--paper);
+    color: var(--ink);
+    border: none;
+    padding: 6px 12px;
+    cursor: pointer;
+    transition: background 0.15s;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+  }
+
+  .lang-toggle button:hover { background: var(--paper-warm); }
+  .lang-toggle button.active {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 80px 32px 60px;
+    position: relative;
+  }
+
+  .hero-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 12px;
+    margin-bottom: 40px;
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: clamp(56px, 11vw, 168px);
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+    margin-bottom: 24px;
+  }
+
+  [lang="zh"] .hero h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 900;
+    font-size: clamp(48px, 9vw, 130px);
+    letter-spacing: -0.02em;
+  }
+
+  .hero h1 .ital {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: end;
+    margin-top: 48px;
+  }
+
+  .hero-tagline {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(20px, 2.2vw, 28px);
+    line-height: 1.3;
+    font-weight: 400;
+    font-style: italic;
+    max-width: 520px;
+  }
+
+  [lang="zh"] .hero-tagline {
+    font-family: 'Noto Serif SC', serif;
+    font-style: normal;
+    font-weight: 500;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    border-top: 2px solid var(--ink);
+    padding-top: 24px;
+  }
+
+  .stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 56px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  /* ============ SECTION HEADERS ============ */
+  section.content {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 80px 32px;
+    position: relative;
+  }
+
+  .section-marker {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-top: 4px solid var(--ink);
+    padding-top: 20px;
+    margin-bottom: 60px;
+  }
+
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+  }
+
+  .section-num::before {
+    content: '§ ';
+    color: var(--accent);
+  }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(40px, 6vw, 84px);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    flex: 1;
+    margin-left: 40px;
+  }
+
+  [lang="zh"] .section-title {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 700;
+    font-size: clamp(36px, 5vw, 72px);
+  }
+
+  .section-title .accent { color: var(--accent); }
+
+  /* ============ INTRO BLURB ============ */
+  .blurb {
+    max-width: 720px;
+    font-family: 'Fraunces', serif;
+    font-size: clamp(18px, 1.6vw, 22px);
+    line-height: 1.5;
+    margin-bottom: 60px;
+    color: var(--slate);
+  }
+
+  [lang="zh"] .blurb {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(16px, 1.4vw, 19px);
+    line-height: 1.7;
+  }
+
+  /* ============ TABS (Section 1) ============ */
+  .tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+
+  .tab {
+    background: transparent;
+    border: none;
+    padding: 14px 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    color: var(--muted);
+    border-bottom: 4px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.2s;
+  }
+
+  .tab:hover { color: var(--ink); }
+
+  .tab.active {
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+  }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; animation: fadeIn 0.3s; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ============ DATA TABLE ============ */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    font-size: 14px;
+  }
+
+  .data-table thead {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .data-table th {
+    padding: 14px 16px;
+    text-align: left;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .data-table td {
+    padding: 14px 16px;
+    border-top: 1px solid #d8d2c2;
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  .data-table tr:hover td {
+    background: var(--paper-warm);
+  }
+
+  .data-table .cat {
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .data-table .sub {
+    color: var(--slate);
+    white-space: nowrap;
+  }
+
+  .data-table .opts {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  /* ============ ICP CARDS ============ */
+  .icp-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .icp-card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+
+  .icp-card:hover {
+    transform: translateX(-2px) translateY(-2px);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+
+  .icp-header {
+    padding: 32px 36px;
+    border-bottom: 1px solid var(--rule);
+    background: linear-gradient(105deg, var(--paper) 0%, var(--paper-warm) 100%);
+    position: relative;
+  }
+
+  .icp-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .icp-name {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(28px, 3.5vw, 44px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+
+  [lang="zh"] .icp-name {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(24px, 3vw, 36px);
+  }
+
+  .icp-who {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--slate);
+    max-width: 760px;
+  }
+
+  [lang="zh"] .icp-who {
+    font-family: 'Noto Serif SC', serif;
+    font-style: normal;
+    font-size: 15px;
+  }
+
+  .icp-body {
+    padding: 0;
+  }
+
+  .icp-body .data-table {
+    border: none;
+  }
+
+  .icp-body .data-table thead {
+    background: var(--paper-warm);
+    color: var(--ink);
+  }
+
+  .icp-body .data-table th {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .icp-strategy {
+    padding: 32px 36px;
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .strategy-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .strategy-list {
+    list-style: none;
+    counter-reset: layer;
+  }
+
+  .strategy-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid #2a2a2a;
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 16px;
+    align-items: baseline;
+  }
+
+  .strategy-list li:last-child { border-bottom: none; }
+
+  .strategy-list li::before {
+    counter-increment: layer;
+    content: counter(layer, decimal-leading-zero);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .strategy-list .layer-label {
+    font-weight: 700;
+    color: var(--paper);
+    margin-right: 8px;
+  }
+
+  .strategy-list .layer-text {
+    color: #c9c2b3;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .creative-angle {
+    margin-top: 24px;
+    padding: 16px 20px;
+    background: rgba(255, 61, 0, 0.1);
+    border-left: 3px solid var(--accent);
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--paper-warm);
+    line-height: 1.5;
+  }
+
+  [lang="zh"] .creative-angle {
+    font-family: 'Noto Serif SC', serif;
+    font-style: normal;
+  }
+
+  .creative-angle strong {
+    font-style: normal;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  /* ============ SECTION 3 - NOTES ============ */
+  .notes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4px;
+  }
+
+  .note-card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 32px;
+    position: relative;
+    transition: all 0.25s;
+  }
+
+  .note-card:hover {
+    background: var(--paper-warm);
+  }
+
+  .note-num {
+    position: absolute;
+    top: 24px;
+    right: 32px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  .note-title {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 18px;
+    padding-right: 60px;
+    line-height: 1.2;
+  }
+
+  [lang="zh"] .note-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 22px;
+  }
+
+  .note-list {
+    list-style: none;
+  }
+
+  .note-list li {
+    padding: 10px 0;
+    padding-left: 22px;
+    position: relative;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--slate);
+    border-top: 1px dashed #c9c2b3;
+  }
+
+  .note-list li:first-child { border-top: none; }
+
+  .note-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .note-list li.bad::before { content: '✕'; color: #c0392b; }
+
+  .note-list li strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* Special highlight boxes */
+  .callout {
+    background: var(--highlight);
+    padding: 20px 24px;
+    margin: 24px 0;
+    border-left: 4px solid var(--ink);
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  [lang="zh"] .callout {
+    font-family: 'Noto Serif SC', serif;
+    font-style: normal;
+  }
+
+  .callout strong {
+    font-family: 'JetBrains Mono', monospace;
+    font-style: normal;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    display: block;
+    margin-bottom: 4px;
+    color: var(--ink);
+  }
+
+  /* ============ FOOTER ============ */
+  footer {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 60px 32px 40px;
+    margin-top: 80px;
+  }
+
+  .footer-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+  }
+
+  .footer-top {
+    border-bottom: 1px solid #333;
+    padding-bottom: 32px;
+    margin-bottom: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 32px;
+  }
+
+  .footer-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: clamp(40px, 6vw, 80px);
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    max-width: 700px;
+  }
+
+  [lang="zh"] .footer-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(32px, 5vw, 64px);
+  }
+
+  .footer-title .accent { color: var(--accent); font-style: italic; }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #8a8275;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero-stats { grid-template-columns: 1fr; gap: 16px; }
+    .notes-grid { grid-template-columns: 1fr; }
+    .section-marker { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .section-title { margin-left: 0; }
+    .nav-links { display: none; }
+    nav { padding: 14px 20px; }
+    .hero { padding: 40px 20px 40px; }
+    section.content { padding: 60px 20px; }
+    footer { padding: 40px 20px 32px; }
+    .data-table th, .data-table td { padding: 10px 12px; font-size: 13px; }
+    .data-table .opts { font-size: 12px; }
+    .icp-header, .icp-strategy { padding: 24px; }
+    .note-card { padding: 24px; }
+  }
+
+  /* ============ HORIZONTAL SCROLL FOR TABLES ============ */
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+  }
+
+  .table-wrap .data-table { border: none; }
+
+  /* ============ TICKER ============ */
+  .ticker {
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 14px 0;
+    overflow: hidden;
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .ticker-track {
+    display: flex;
+    gap: 48px;
+    white-space: nowrap;
+    animation: scroll 60s linear infinite;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .ticker-track span { display: inline-flex; align-items: center; gap: 48px; }
+  .ticker-track .dot { color: var(--accent); }
+
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav>
+  <div class="logo">
+    <div class="logo-mark">OA</div>
+    <span data-en="OpenArt × Meta Ads" data-zh="OpenArt × Meta 广告">OpenArt × Meta Ads</span>
+  </div>
+  <div class="nav-right">
+    <div class="nav-links">
+      <a href="#catalog" data-en="Catalog" data-zh="目录">Catalog</a>
+      <a href="#icps" data-en="ICPs" data-zh="人群">ICPs</a>
+      <a href="#notes" data-en="Notes" data-zh="注意事项">Notes</a>
+    </div>
+    <div class="lang-toggle">
+      <button class="active" data-set-lang="en">EN</button>
+      <button data-set-lang="zh">中</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-meta">
+    <span data-en="Vol. 01 / 2026 Edition" data-zh="第 01 卷 / 2026 版">Vol. 01 / 2026 Edition</span>
+    <span data-en="A Paid Media Field Guide" data-zh="付费媒体投放手册">A Paid Media Field Guide</span>
+    <span data-en="OpenArt Growth" data-zh="OpenArt 增长团队">OpenArt Growth</span>
+  </div>
+
+  <h1 data-en='The <span class="ital">Targeting</span> Playbook.' data-zh='受众<span class="ital">定向</span>手册。'>The <span class="ital">Targeting</span> Playbook.</h1>
+
+  <div class="hero-grid">
+    <p class="hero-tagline" data-en="Mapping Meta's Detailed Targeting catalog to OpenArt's three creator ICPs — without the bloat, without the fluff." data-zh="把 Meta 的 Detailed Targeting 全目录,精准映射到 OpenArt 的三大创作者 ICP — 不啰嗦,不堆砌。">
+      Mapping Meta's Detailed Targeting catalog to OpenArt's three creator ICPs — without the bloat, without the fluff.
+    </p>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">63</div>
+        <div class="stat-label" data-en="Targeting Buckets" data-zh="定向类目">Targeting Buckets</div>
+      </div>
+      <div>
+        <div class="stat-num">5</div>
+        <div class="stat-label" data-en="ICP Segments" data-zh="人群细分">ICP Segments</div>
+      </div>
+      <div>
+        <div class="stat-num">6</div>
+        <div class="stat-label" data-en="Operational Notes" data-zh="操作要点">Operational Notes</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TICKER ============ -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span><span data-en="MIDJOURNEY" data-zh="MIDJOURNEY">MIDJOURNEY</span> <span class="dot">●</span> STABLE DIFFUSION <span class="dot">●</span> COMFYUI <span class="dot">●</span> SUNO <span class="dot">●</span> RUNWAY <span class="dot">●</span> CANVA <span class="dot">●</span> FIGMA <span class="dot">●</span> BLENDER <span class="dot">●</span> UNREAL ENGINE <span class="dot">●</span> ABLETON <span class="dot">●</span> DAVINCI RESOLVE <span class="dot">●</span> TIKTOK <span class="dot">●</span> SHOPIFY <span class="dot">●</span> META ADS <span class="dot">●</span></span>
+    <span><span data-en="MIDJOURNEY" data-zh="MIDJOURNEY">MIDJOURNEY</span> <span class="dot">●</span> STABLE DIFFUSION <span class="dot">●</span> COMFYUI <span class="dot">●</span> SUNO <span class="dot">●</span> RUNWAY <span class="dot">●</span> CANVA <span class="dot">●</span> FIGMA <span class="dot">●</span> BLENDER <span class="dot">●</span> UNREAL ENGINE <span class="dot">●</span> ABLETON <span class="dot">●</span> DAVINCI RESOLVE <span class="dot">●</span> TIKTOK <span class="dot">●</span> SHOPIFY <span class="dot">●</span> META ADS <span class="dot">●</span></span>
+  </div>
+</div>
+
+<!-- ============ SECTION 1 - CATALOG ============ -->
+<section class="content" id="catalog">
+  <div class="section-marker">
+    <span class="section-num">01 / Catalog</span>
+    <h2 class="section-title" data-en='The full <span class="accent">Detailed Targeting</span> catalog.' data-zh='完整 <span class="accent">Detailed Targeting</span> 目录。'>The full <span class="accent">Detailed Targeting</span> catalog.</h2>
+  </div>
+
+  <p class="blurb" data-en="Meta's 2026 Detailed Targeting options grouped into Demographics, Interests, and Behaviors. Search any of these directly inside Ads Manager." data-zh="Meta 2026 Detailed Targeting 全部选项,分为 Demographics(人口属性)、Interests(兴趣)、Behaviors(行为) 三大类,均可直接在 Ads Manager 中搜索。">
+    Meta's 2026 Detailed Targeting options grouped into Demographics, Interests, and Behaviors. Search any of these directly inside Ads Manager.
+  </p>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="demographics" data-en="Demographics" data-zh="人口属性">Demographics</button>
+    <button class="tab" data-tab="interests" data-en="Interests" data-zh="兴趣">Interests</button>
+    <button class="tab" data-tab="behaviors" data-en="Behaviors" data-zh="行为">Behaviors</button>
+  </div>
+
+  <!-- DEMOGRAPHICS -->
+  <div class="tab-content active" id="demographics">
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th data-en="Category" data-zh="一级分类">Category</th>
+            <th data-en="Sub-category" data-zh="二级分类">Sub-category</th>
+            <th data-en="Options" data-zh="具体选项">Options</th>
+          </tr>
+        </thead>
+        <tbody id="demo-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- INTERESTS -->
+  <div class="tab-content" id="interests">
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th data-en="Category" data-zh="一级分类">Category</th>
+            <th data-en="Sub-category" data-zh="二级分类">Sub-category</th>
+            <th data-en="Options" data-zh="具体选项">Options</th>
+          </tr>
+        </thead>
+        <tbody id="int-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- BEHAVIORS -->
+  <div class="tab-content" id="behaviors">
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th data-en="Category" data-zh="一级分类">Category</th>
+            <th data-en="Sub-category" data-zh="二级分类">Sub-category</th>
+            <th data-en="Options" data-zh="具体选项">Options</th>
+          </tr>
+        </thead>
+        <tbody id="beh-body"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 2 - ICPs ============ -->
+<section class="content" id="icps">
+  <div class="section-marker">
+    <span class="section-num">02 / Audiences</span>
+    <h2 class="section-title" data-en='Curated targeting for <span class="accent">five</span> ICPs.' data-zh='五大 <span class="accent">ICP</span> 精选定向。'>Curated targeting for <span class="accent">five</span> ICPs.</h2>
+  </div>
+
+  <p class="blurb" data-en="Each ICP gets its own ad set. Mixing them dilutes creative performance and makes the data unreadable. Below: the targeting bucket → recommended option → why mapping for each segment." data-zh="每个 ICP 单独建一个 ad set。混合投放会稀释素材表现并让数据失去可读性。下方为每个细分人群的「定向类目 → 推荐选项 → 选取逻辑」。">
+    Each ICP gets its own ad set. Mixing them dilutes creative performance and makes the data unreadable. Below: the targeting bucket → recommended option → why mapping for each segment.
+  </p>
+
+  <div class="icp-grid" id="icp-grid"></div>
+</section>
+
+<!-- ============ SECTION 3 - NOTES ============ -->
+<section class="content" id="notes">
+  <div class="section-marker">
+    <span class="section-num">03 / Operational Notes</span>
+    <h2 class="section-title" data-en='Things that <span class="accent">break</span> campaigns.' data-zh='让广告组 <span class="accent">翻车</span> 的那些事。'>Things that <span class="accent">break</span> campaigns.</h2>
+  </div>
+
+  <p class="blurb" data-en="Compliance limits, stacking pitfalls, and the six categories of mistakes we keep seeing. Read before launch." data-zh="合规限制、定向叠加陷阱、最常见的六类错误。开投前必读。">
+    Compliance limits, stacking pitfalls, and the six categories of mistakes we keep seeing. Read before launch.
+  </p>
+
+  <div class="callout">
+    <strong data-en="Headline rule" data-zh="头号准则">Headline rule</strong>
+    <span data-en="Never run two ICPs in the same ad set. The CPA you'll see is an average that hides which audience actually works — and which is bleeding budget." data-zh="绝不在同一个 ad set 里跑两个 ICP。你看到的 CPA 是平均数,它会掩盖到底哪个受众真正起效,哪个在白白消耗预算。">
+      Never run two ICPs in the same ad set. The CPA you'll see is an average that hides which audience actually works — and which is bleeding budget.
+    </span>
+  </div>
+
+  <div class="notes-grid" id="notes-grid"></div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-title" data-en='Built for the team that ships ads, <span class="accent">not slides</span>.' data-zh='为发广告的团队而做,<span class="accent">不是发幻灯片</span>。'>
+        Built for the team that ships ads, <span class="accent">not slides</span>.
+      </div>
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #8a8275; max-width: 280px; line-height: 1.6;" data-en="Compiled from Meta's public Detailed Targeting catalog and OpenArt's official ICP brief. Verify all options against live Ads Manager before launch." data-zh="基于 Meta 公开的 Detailed Targeting 目录与 OpenArt 官方 ICP 文档整理。投放前请以 Ads Manager 实时数据为准。">
+        Compiled from Meta's public Detailed Targeting catalog and OpenArt's official ICP brief. Verify all options against live Ads Manager before launch.
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 OpenArt Growth</span>
+      <span data-en="Vol. 01 — Targeting Playbook" data-zh="第 01 卷 — 受众定向手册">Vol. 01 — Targeting Playbook</span>
+      <span>Meta Ads · 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ============ DATA ============
+const DATA = {
+  demographics: [
+    {
+      cat: { en: "Education", zh: "Education" },
+      sub: { en: "Education Level", zh: "Education Level" },
+      opts: { en: "Associate degree, College grad, Doctorate degree, High school grad, In college, In grad school, In high school, Master's degree, Professional degree, Some college, Some grad school, Some high school, Unspecified", zh: "副学士、本科、博士、高中毕业、在读本科、在读研究生、在读高中、硕士、专业学位、肄业本科、肄业研究生、肄业高中、未指定" }
+    },
+    { cat: {en:"Education",zh:"Education"}, sub:{en:"Fields of Study",zh:"Fields of Study"}, opts:{en:"Searchable (specific subjects)",zh:"可搜索具体学科"} },
+    { cat: {en:"Education",zh:"Education"}, sub:{en:"Schools / Universities",zh:"Schools / Universities"}, opts:{en:"Searchable (specific institutions)",zh:"可搜索具体院校"} },
+    { cat: {en:"Education",zh:"Education"}, sub:{en:"Undergrad Years",zh:"Undergrad Years"}, opts:{en:"Specific graduation years",zh:"可指定毕业年份"} },
+    { cat: {en:"Financial (US only)",zh:"Financial (仅限美国)"}, sub:{en:"Household Income",zh:"Household Income"}, opts:{en:"Top 5%, Top 10%, Top 10–25%, Top 25–50%",zh:"Top 5%、Top 10%、Top 10–25%、Top 25–50%"} },
+    { cat: {en:"Financial (US only)",zh:"Financial (仅限美国)"}, sub:{en:"Net Worth",zh:"Net Worth"}, opts:{en:"Multiple bands from $100k to Over $2M",zh:"$100k 至 Over $2M 的多个区间"} },
+    { cat: {en:"Financial (US only)",zh:"Financial (仅限美国)"}, sub:{en:"Liquid Assets",zh:"Liquid Assets"}, opts:{en:"Multiple bands from $1 to Over $3M",zh:"$1 至 Over $3M 的多个区间"} },
+    { cat: {en:"Life Events",zh:"Life Events"}, sub:{en:"Anniversary",zh:"Anniversary"}, opts:{en:"Anniversary within 30 days, Anniversary in 31–60 days",zh:"30 天内 / 31–60 天内的纪念日"} },
+    { cat: {en:"Life Events",zh:"Life Events"}, sub:{en:"Away From…",zh:"Away From…"}, opts:{en:"Away from family, Away from hometown",zh:"远离家人、远离家乡"} },
+    { cat: {en:"Life Events",zh:"Life Events"}, sub:{en:"Birthday",zh:"Birthday"}, opts:{en:"Birthday month (Jan–Dec), Upcoming birthday",zh:"按月分(1–12月)、即将到来的生日"} },
+    { cat: {en:"Life Events",zh:"Life Events"}, sub:{en:"Friends Of…",zh:"Friends Of…"}, opts:{en:"Friends of newly engaged / newlyweds / recently moved / upcoming birthdays",zh:"新订婚 / 新婚 / 新搬家 / 即将过生日者的好友"} },
+    { cat: {en:"Life Events",zh:"Life Events"}, sub:{en:"Relationships",zh:"Relationships"}, opts:{en:"Long-distance relationship, New relationship, Newly engaged (3/6/12 months), Newlywed (3/6/12 months)",zh:"异地恋、新恋情、新订婚(3/6/12 个月)、新婚(3/6/12 个月)"} },
+    { cat: {en:"Life Events",zh:"Life Events"}, sub:{en:"Employment",zh:"Employment"}, opts:{en:"New job, Recently moved",zh:"新工作、最近搬家"} },
+    { cat: {en:"Parents",zh:"Parents"}, sub:{en:"All Parents",zh:"All Parents"}, opts:{en:"Parents with: Infants (0–12 mo), Toddlers (1–2 yrs), Preschoolers (3–5 yrs), Early school-age (6–8), Preteens (8–12), Teenagers (13–18), Adult children (18–26)",zh:"按子女年龄分:婴儿(0–12月)、幼儿(1–2)、学前(3–5)、低龄学龄(6–8)、青少年前期(8–12)、青少年(13–18)、成年子女(18–26)"} },
+    { cat: {en:"Parents",zh:"Parents"}, sub:{en:"Moms (US/Specific)",zh:"Moms (US/Specific)"}, opts:{en:"Big-city moms, Corporate moms, Fit moms, Green moms, Soccer moms, Stay-at-home moms, Trendy moms",zh:"都市妈妈、职场妈妈、健身妈妈、环保妈妈、足球妈妈、全职妈妈、潮流妈妈"} },
+    { cat: {en:"Relationship",zh:"Relationship"}, sub:{en:"Relationship Status",zh:"Relationship Status"}, opts:{en:"Civil union, Complicated, Divorced, Domestic partnership, Engaged, In a relationship, Married, Open relationship, Separated, Single, Unspecified, Widowed",zh:"民事结合、复杂、离异、同居伴侣、订婚、恋爱中、已婚、开放式关系、分居、单身、未指定、丧偶"} },
+    { cat: {en:"Work",zh:"Work"}, sub:{en:"Industries",zh:"Industries"}, opts:{en:"Administrative, Architecture/Engineering, Arts/Entertainment/Sports/Media, Business/Finance, Cleaning/Maintenance, Community/Social Services, Computers/Math, Construction/Extraction, Education/Libraries, Farming/Fishing/Forestry, Food/Restaurants, Government, Healthcare/Medical, IT/Technical, Installation/Repair, Legal, Management, Military, Production, Sales, Transport/Moving",zh:"行政、建筑/工程、艺术/娱乐/体育/媒体、商业/金融、清洁/维护、社区/社会服务、计算机/数学、建筑/采掘、教育/图书馆、农林渔牧、餐饮、政府、医疗、IT/技术、安装/维修、法律、管理、军事、生产、销售、运输"} },
+    { cat: {en:"Work",zh:"Work"}, sub:{en:"Job Titles",zh:"Job Titles"}, opts:{en:"Searchable (specific roles)",zh:"可搜索具体职位"} },
+    { cat: {en:"Work",zh:"Work"}, sub:{en:"Employers",zh:"Employers"}, opts:{en:"Searchable (specific companies)",zh:"可搜索具体公司"} }
+  ],
+
+  interests: [
+    { cat:{en:"Business & Industry",zh:"Business & Industry"}, sub:{en:"General",zh:"General"}, opts:{en:"Advertising, Agriculture, Architecture, Aviation, Banking, Business, Construction, Design (Fashion/Graphic/Interior), Economics, Engineering, Entrepreneurship, Healthcare, Higher education, Management, Marketing, Nursing, Online (Digital marketing/Social media), Personal finance, Real estate, Retail, Sales, Science, Small business",zh:"广告、农业、建筑、航空、银行业、商业、建造、设计(时尚/平面/室内)、经济学、工程、创业、医疗、高等教育、管理、营销、护理、在线(数字营销/社媒)、个人理财、房地产、零售、销售、科学、小企业"} },
+    { cat:{en:"Entertainment",zh:"Entertainment"}, sub:{en:"Films",zh:"Films"}, opts:{en:"Action, Animated, Anime, Bollywood, Comedy, Documentary, Drama, Fantasy, Horror, Musical, Sci-fi, Thriller",zh:"动作、动画、动漫、宝莱坞、喜剧、纪录片、剧情、奇幻、恐怖、音乐剧、科幻、惊悚"} },
+    { cat:{en:"Entertainment",zh:"Entertainment"}, sub:{en:"Games",zh:"Games"}, opts:{en:"Action, Board, Browser, Card, Casino, FPS, Gambling, MMO, Online, Poker, Puzzle, Racing, RPG, Shooter, Simulation, Sports, Strategy, Video games, Word games",zh:"动作、桌游、浏览器、卡牌、博彩、FPS、赌博、MMO、在线、扑克、解谜、竞速、RPG、射击、模拟、体育、策略、电子游戏、文字游戏"} },
+    { cat:{en:"Entertainment",zh:"Entertainment"}, sub:{en:"Music",zh:"Music"}, opts:{en:"Blues, Classical, Country, Dance, Electronic, Gospel, Heavy metal, Hip hop, Jazz, Pop, R&B, Rock, Soul",zh:"蓝调、古典、乡村、舞曲、电子、福音、重金属、嘻哈、爵士、流行、R&B、摇滚、灵魂乐"} },
+    { cat:{en:"Entertainment",zh:"Entertainment"}, sub:{en:"Reading",zh:"Reading"}, opts:{en:"Books, Comics, Fiction, Literature, Magazines, Manga, Mystery, Newspapers, Non-fiction, Romance, E-books",zh:"图书、漫画、小说、文学、杂志、日漫、推理、报纸、非虚构、爱情、电子书"} },
+    { cat:{en:"Entertainment",zh:"Entertainment"}, sub:{en:"TV",zh:"TV"}, opts:{en:"TV comedies, TV game shows, TV reality shows, TV talk shows",zh:"电视喜剧、电视游戏节目、真人秀、脱口秀"} },
+    { cat:{en:"Family & Relationships",zh:"Family & Relationships"}, sub:{en:"General",zh:"General"}, opts:{en:"Dating, Family, Fatherhood, Friendship, Marriage, Motherhood, Parenting, Weddings",zh:"约会、家庭、父职、友谊、婚姻、母职、育儿、婚礼"} },
+    { cat:{en:"Fitness & Wellness",zh:"Fitness & Wellness"}, sub:{en:"General",zh:"General"}, opts:{en:"Bodybuilding, Dieting, Gyms, Meditation, Nutrition, Physical exercise, Physical fitness, Running, Weight training, Yoga, Zumba",zh:"健美、饮食控制、健身房、冥想、营养、体育锻炼、健身、跑步、力量训练、瑜伽、Zumba"} },
+    { cat:{en:"Food & Drink",zh:"Food & Drink"}, sub:{en:"Alcoholic Beverages",zh:"Alcoholic Beverages"}, opts:{en:"Beer, Distilled spirits, Wine",zh:"啤酒、烈酒、葡萄酒"} },
+    { cat:{en:"Food & Drink",zh:"Food & Drink"}, sub:{en:"Beverages",zh:"Beverages"}, opts:{en:"Coffee, Energy drinks, Juice, Soft drinks, Tea",zh:"咖啡、能量饮料、果汁、软饮、茶"} },
+    { cat:{en:"Food & Drink",zh:"Food & Drink"}, sub:{en:"Cooking",zh:"Cooking"}, opts:{en:"Baking, Recipes",zh:"烘焙、食谱"} },
+    { cat:{en:"Food & Drink",zh:"Food & Drink"}, sub:{en:"Cuisine",zh:"Cuisine"}, opts:{en:"Chinese, French, German, Greek, Indian, Italian, Japanese, Korean, Latin American, Mexican, Middle Eastern, Spanish, Thai, Vietnamese",zh:"中、法、德、希腊、印度、意、日、韩、拉美、墨、中东、西班牙、泰、越"} },
+    { cat:{en:"Food & Drink",zh:"Food & Drink"}, sub:{en:"Food",zh:"Food"}, opts:{en:"BBQ, Chocolate, Desserts, Fast food, Organic food, Pizza, Seafood, Veganism, Vegetarianism",zh:"烧烤、巧克力、甜点、快餐、有机食品、披萨、海鲜、纯素、素食"} },
+    { cat:{en:"Food & Drink",zh:"Food & Drink"}, sub:{en:"Restaurants",zh:"Restaurants"}, opts:{en:"Coffeehouses, Diners, Fast casual, Fast food",zh:"咖啡馆、小餐馆、休闲快餐、快餐"} },
+    { cat:{en:"Hobbies & Activities",zh:"Hobbies & Activities"}, sub:{en:"Arts & Music",zh:"Arts & Music"}, opts:{en:"Acting, Crafts, Dance, Drawing, Drums, Fine art, Guitar, Painting, Photography, Sculpture, Singing, Writing",zh:"表演、手工、舞蹈、素描、鼓、纯艺术、吉他、绘画、摄影、雕塑、唱歌、写作"} },
+    { cat:{en:"Hobbies & Activities",zh:"Hobbies & Activities"}, sub:{en:"Current Events",zh:"Current Events"}, opts:{en:"Politics, Social issues",zh:"政治、社会议题"} },
+    { cat:{en:"Hobbies & Activities",zh:"Hobbies & Activities"}, sub:{en:"Home & Garden",zh:"Home & Garden"}, opts:{en:"DIY, Furniture, Gardening, Home appliances",zh:"DIY、家具、园艺、家电"} },
+    { cat:{en:"Hobbies & Activities",zh:"Hobbies & Activities"}, sub:{en:"Pets",zh:"Pets"}, opts:{en:"Birds, Cats, Dogs, Fish, Horses, Rabbits, Reptiles",zh:"鸟类、猫、狗、鱼、马、兔、爬行动物"} },
+    { cat:{en:"Hobbies & Activities",zh:"Hobbies & Activities"}, sub:{en:"Travel",zh:"Travel"}, opts:{en:"Adventure, Air travel, Beaches, Car rentals, Cruises, Ecotourism, Hotels, Lakes, Mountains, Nature, Theme parks, Tourism",zh:"冒险、航空旅行、沙滩、租车、邮轮、生态旅游、酒店、湖泊、山地、自然、主题公园、旅游"} },
+    { cat:{en:"Hobbies & Activities",zh:"Hobbies & Activities"}, sub:{en:"Vehicles",zh:"Vehicles"}, opts:{en:"4x4, Automobiles, Boats, Electric vehicles, Motorcycles, RVs, SUVs, Trucks",zh:"四驱、汽车、船、电动车、摩托车、房车、SUV、卡车"} },
+    { cat:{en:"Shopping & Fashion",zh:"Shopping & Fashion"}, sub:{en:"Beauty",zh:"Beauty"}, opts:{en:"Beauty salons, Cosmetics, Fragrances, Hair products, Spas, Tattoos",zh:"美容院、化妆品、香水、护发、水疗、纹身"} },
+    { cat:{en:"Shopping & Fashion",zh:"Shopping & Fashion"}, sub:{en:"Clothing",zh:"Clothing"}, opts:{en:"Children's, Men's, Shoes, Women's",zh:"童装、男装、鞋类、女装"} },
+    { cat:{en:"Shopping & Fashion",zh:"Shopping & Fashion"}, sub:{en:"Accessories",zh:"Accessories"}, opts:{en:"Dresses, Handbags, Jewelry, Sunglasses",zh:"连衣裙、手提包、珠宝、太阳镜"} },
+    { cat:{en:"Shopping & Fashion",zh:"Shopping & Fashion"}, sub:{en:"Shopping",zh:"Shopping"}, opts:{en:"Boutiques, Coupons, Discount stores, Luxury goods, Online shopping, Shopping centers, Toys",zh:"精品店、优惠券、折扣店、奢侈品、网购、购物中心、玩具"} },
+    { cat:{en:"Sports & Outdoors",zh:"Sports & Outdoors"}, sub:{en:"Outdoor Recreation",zh:"Outdoor Recreation"}, opts:{en:"Boating, Camping, Fishing, Hiking, Horseback riding, Hunting, Mountain biking, Surfing",zh:"划船、露营、钓鱼、徒步、骑马、狩猎、山地车、冲浪"} },
+    { cat:{en:"Sports & Outdoors",zh:"Sports & Outdoors"}, sub:{en:"Sports",zh:"Sports"}, opts:{en:"American football, Baseball, Basketball, Cricket, Golf, Marathons, Rugby, Soccer, Swimming, Tennis, Volleyball",zh:"橄榄球、棒球、篮球、板球、高尔夫、马拉松、英式橄榄球、足球、游泳、网球、排球"} },
+    { cat:{en:"Technology",zh:"Technology"}, sub:{en:"Computers",zh:"Computers"}, opts:{en:"Desktop, Free software, Hard drives, Network storage, Software, Tablets",zh:"台式机、免费软件、硬盘、网络存储、软件、平板"} },
+    { cat:{en:"Technology",zh:"Technology"}, sub:{en:"Electronics",zh:"Electronics"}, opts:{en:"Audio equipment, Camcorders, Cameras, GPS, Game consoles, Mobile phones, Projectors, Smartphones, Televisions, E-readers",zh:"音响、摄录像机、相机、GPS、游戏主机、手机、投影仪、智能手机、电视、电子阅读器"} }
+  ],
+
+  behaviors: [
+    { cat:{en:"Anniversary",zh:"Anniversary"}, sub:{en:"General",zh:"General"}, opts:{en:"Anniversary in 61–90 days",zh:"61–90 天内的纪念日"} },
+    { cat:{en:"Automotive (US/Specific)",zh:"Automotive (US/Specific)"}, sub:{en:"Purchase Intent",zh:"Purchase Intent"}, opts:{en:"New/Used vehicle buyers, Specific styles (SUV, Sedan, Luxury, etc.)",zh:"新车/二手车买家、特定车型(SUV/轿车/豪华)"} },
+    { cat:{en:"Automotive (US/Specific)",zh:"Automotive (US/Specific)"}, sub:{en:"Owners",zh:"Owners"}, opts:{en:"Specific makes (Audi, BMW, Toyota, etc.), Vehicle age, Vehicle price",zh:"特定品牌(奥迪/宝马/丰田)、车龄、车价"} },
+    { cat:{en:"Digital Activities",zh:"Digital Activities"}, sub:{en:"Gaming",zh:"Gaming"}, opts:{en:"Console gamers, PC gamers",zh:"主机玩家、PC 玩家"} },
+    { cat:{en:"Digital Activities",zh:"Digital Activities"}, sub:{en:"Page Admins",zh:"Page Admins"}, opts:{en:"Admins of: Business, Community/Club, Entertainment, Health/Beauty, Retail, Sports, Travel",zh:"Page 管理员:商业、社区/俱乐部、娱乐、健康美容、零售、体育、旅游"} },
+    { cat:{en:"Digital Activities",zh:"Digital Activities"}, sub:{en:"Technology",zh:"Technology"}, opts:{en:"Early adopters, Event creators, Facebook Payments users",zh:"科技尝鲜者、活动创建者、Facebook Payments 用户"} },
+    { cat:{en:"Digital Activities",zh:"Digital Activities"}, sub:{en:"Browser/OS",zh:"Browser/OS"}, opts:{en:"Chrome, Safari, Firefox users; Windows 10, Mac OS X users",zh:"Chrome / Safari / Firefox 用户;Windows 10、Mac OS X 用户"} },
+    { cat:{en:"Expats",zh:"Expats"}, sub:{en:"General",zh:"General"}, opts:{en:"People living abroad from: Argentina, Brazil, China, India, UK, USA, etc.",zh:"在海外居住者:阿根廷、巴西、中国、印度、英国、美国 等"} },
+    { cat:{en:"Expats",zh:"Expats"}, sub:{en:"Friends/Family",zh:"Friends/Family"}, opts:{en:"Close friends or family of expats",zh:"海外居住者的密友或家人"} },
+    { cat:{en:"Mobile Device User",zh:"Mobile Device User"}, sub:{en:"Device Brand",zh:"Device Brand"}, opts:{en:"Apple (iPhone/iPad models), Samsung (Galaxy models), Google Pixel, etc.",zh:"Apple(iPhone/iPad)、Samsung(Galaxy)、Google Pixel 等"} },
+    { cat:{en:"Mobile Device User",zh:"Mobile Device User"}, sub:{en:"Connection",zh:"Connection"}, opts:{en:"2G, 3G, 4G, 5G, Wi-Fi users",zh:"2G/3G/4G/5G/Wi-Fi 用户"} },
+    { cat:{en:"Mobile Device User",zh:"Mobile Device User"}, sub:{en:"New Users",zh:"New Users"}, opts:{en:"New smartphone or tablet owners",zh:"新购入手机或平板"} },
+    { cat:{en:"Purchase Behavior",zh:"Purchase Behavior"}, sub:{en:"General",zh:"General"}, opts:{en:'Engaged Shoppers (clicked "Shop Now" in past week)',zh:"过去一周点击过 Shop Now"} },
+    { cat:{en:"Purchase Behavior",zh:"Purchase Behavior"}, sub:{en:"Consumer Classification",zh:"Consumer Classification"}, opts:{en:"People who prefer high-value goods (India, Brazil, South Africa, etc.)",zh:"偏好高价值商品(印度、巴西、南非 等)"} },
+    { cat:{en:"Travel",zh:"Travel"}, sub:{en:"General",zh:"General"}, opts:{en:"Frequent travelers, Frequent international travelers",zh:"频繁出行者、频繁国际旅行者"} },
+    { cat:{en:"Travel",zh:"Travel"}, sub:{en:"Intent",zh:"Intent"}, opts:{en:"Business travelers, Commuters, Currently traveling, Returned from trip (1–2 weeks ago)",zh:"商务旅客、通勤者、出行中、刚返程(1–2 周前)"} },
+    { cat:{en:"More Categories",zh:"More Categories"}, sub:{en:"US Politics",zh:"US Politics"}, opts:{en:"Conservative, Liberal, Moderate (Likely to engage)",zh:"保守派、自由派、中立派(可能参与互动)"} },
+    { cat:{en:"More Categories",zh:"More Categories"}, sub:{en:"Multicultural Affinity",zh:"Multicultural Affinity"}, opts:{en:"(US only) African American, Asian American, Hispanic",zh:"(仅美国) 非裔、亚裔、西语裔"} }
+  ],
+
+  icps: [
+    {
+      tag: { en: "ICP #1A", zh: "ICP #1A" },
+      name: { en: "AI Asset Creators", zh: "AI 视觉创作者" },
+      sub: { en: "Image + Video Generalists", zh: "图像 + 视频通用型" },
+      who: {
+        en: "Cross-format AI creators producing social posts, thumbnails, short-form video, and concept art. Includes social creators, designers, indie makers, e-commerce sellers, growth marketers, and serious AI hobbyists.",
+        zh: "跨图像与视频的 AI 视觉内容创作者:社媒创作者、设计师、独立开发者、电商运营、增长营销人员、AI 重度爱好者。"
+      },
+      rows: [
+        [
+          { en:"Industries",zh:"Industries" },
+          { en:"Arts/Entertainment/Sports/Media; Computers/Math; IT/Technical",zh:"Arts/Entertainment/Sports/Media、Computers/Math、IT/Technical" },
+          { en:"Captures designers, creatives, and technical creators",zh:"覆盖设计师、创意人员、技术型创作者" }
+        ],
+        [
+          { en:"Job Titles",zh:"Job Titles" },
+          { en:"Graphic Designer, Content Creator, Social Media Manager, Digital Marketer, Marketing Specialist, Freelancer, Art Director",zh:"Graphic Designer、Content Creator、Social Media Manager、Digital Marketer、Marketing Specialist、Freelancer、Art Director" },
+          { en:"Direct match to the core users of generative visual tools",zh:"通过职位精准锁定生成式 AI 视觉工具的核心使用者" }
+        ],
+        [
+          { en:"Fields of Study",zh:"Fields of Study" },
+          { en:"Graphic Design, Visual Communication, Digital Media, Marketing, Fine Arts",zh:"Graphic Design、Visual Communication、Digital Media、Marketing、Fine Arts" },
+          { en:"Educational backgrounds aligned with the ICP",zh:"教育背景与目标人群高度契合" }
+        ],
+        [
+          { en:"Topical Interests",zh:"主题兴趣词" },
+          { en:"Adobe Photoshop, Adobe Illustrator, Canva, Figma, Midjourney, Stable Diffusion, ChatGPT, Generative art, Digital art",zh:"Adobe Photoshop、Adobe Illustrator、Canva、Figma、Midjourney、Stable Diffusion、ChatGPT、Generative art、Digital art" },
+          { en:"Strongest direct signal — tool keyword interests",zh:"最直接的 AI 创作者识别信号" }
+        ],
+        [
+          { en:"Behaviors",zh:"Behaviors" },
+          { en:"Page Admins (Business, Entertainment); Early adopters; Facebook Payments users; Engaged Shoppers",zh:"Page Admins(Business / Entertainment)、Early adopters、Facebook Payments 用户、Engaged Shoppers" },
+          { en:"Already paying users + content operators = high conversion potential",zh:"已是付费用户 + 内容运营者,转化潜力高" }
+        ],
+        [
+          { en:"Mobile Device",zh:"Mobile Device" },
+          { en:"Apple iPhone (recent models), iPad Pro users",zh:"Apple iPhone(新机型)、iPad Pro 用户" },
+          { en:"Premium device ownership correlates with willingness to pay",zh:"高端设备用户与付费意愿正相关" }
+        ]
+      ],
+      strategy: [
+        { label:{en:"Layer 1 (must-have)",zh:"Layer 1(必选)"}, text:{en:"Interests = Adobe / Canva / Midjourney / Stable Diffusion (tool keywords)",zh:"Interests = Adobe / Canva / Midjourney / Stable Diffusion 等工具关键词"} },
+        { label:{en:"Layer 2 (narrow)",zh:"Layer 2(收窄)"}, text:{en:"AND Job Titles = Designer / Content Creator OR Industries = Arts/Entertainment/Sports/Media",zh:"AND Job Titles = Designer / Content Creator OR Industries = Arts/Entertainment/Sports/Media"} },
+        { label:{en:"Layer 3 (scale)",zh:"Layer 3(扩量)"}, text:{en:"Duplicate ad set, swap Interests for broader terms — Generative art / Digital art / Graphic design",zh:"复制广告组,把 Interests 替换为 Generative art / Digital art / Graphic design 等更宽兴趣词"} }
+      ],
+      angle: { en: "Lead creative on output quality and one-platform-for-everything: stop tab-juggling between MJ, Runway, Photoshop.", zh: "素材主打\"出图质量\"+\"一站式\":告别在 MJ / Runway / PS 之间反复切窗口。" }
+    },
+
+    {
+      tag: { en: "ICP #1B", zh: "ICP #1B" },
+      name: { en: "AI Character & Influencer Builders", zh: "AI 角色与虚拟博主创作者" },
+      sub: { en: "Recurring AI persona creators", zh: "持续性 AI 人物 IP 创作者" },
+      who: {
+        en: "Creators building recurring AI personas, virtual influencers, and IP-based content. Common on TikTok / Reels, faceless accounts, narrative-driven channels.",
+        zh: "构建持续性 AI 人物 IP 的创作者:常见于 TikTok / Reels 短视频、faceless 账号、虚拟博主、叙事型内容。"
+      },
+      rows: [
+        [
+          { en:"Job Titles",zh:"Job Titles" },
+          { en:"Content Creator, Influencer, YouTuber, TikToker, Social Media Manager, Streamer",zh:"Content Creator、Influencer、YouTuber、TikToker、Social Media Manager、Streamer" },
+          { en:"Targets personality-driven creators",zh:"锁定以个人 IP 为核心的创作者" }
+        ],
+        [
+          { en:"Age",zh:"Age" },
+          { en:"Primary 18–34; secondary expansion 35–44",zh:"建议 18–34 为主,可扩展到 35–44" },
+          { en:"TikTok / Reels creators skew younger",zh:"TikTok / Reels 主力创作者集中在年轻群体" }
+        ],
+        [
+          { en:"Entertainment Interests",zh:"Entertainment Interests" },
+          { en:"Anime, Manga, Comics, Animated films, Fantasy, Sci-fi, Video games, RPG",zh:"Anime、Manga、Comics、Animated films、Fantasy、Sci-fi、Video games、RPG" },
+          { en:"Strong overlap with virtual character / IP creation",zh:"与虚拟人物、二次元、IP 创作高度相关" }
+        ],
+        [
+          { en:"Topical Interests",zh:"主题兴趣词" },
+          { en:"TikTok, Instagram Reels, YouTube Shorts, Virtual influencer, VTuber, Character design, OC, Lora, ComfyUI",zh:"TikTok、Instagram Reels、YouTube Shorts、Virtual influencer、VTuber、Character design、OC、Lora、ComfyUI" },
+          { en:"Direct signal for virtual persona / character design intent",zh:"直接锁定虚拟形象 / 角色设计兴趣"}
+        ],
+        [
+          { en:"Behaviors",zh:"Behaviors" },
+          { en:"Page Admins (Entertainment, Health/Beauty, Community/Club); Console / PC gamers",zh:"Page Admins(Entertainment / Health Beauty / Community Club)、Console/PC gamers" },
+          { en:"Running entertainment / beauty pages = likely virtual influencer creators",zh:"运营娱乐 / 美妆类页面 = 高潜在虚拟博主创作者" }
+        ]
+      ],
+      strategy: [
+        { label:{en:"Layer 1 (must-have)",zh:"Layer 1(必选)"}, text:{en:"Interests = TikTok / Instagram Reels / Virtual influencer / VTuber",zh:"Interests = TikTok / Instagram Reels / Virtual influencer / VTuber"} },
+        { label:{en:"Layer 2 (narrow)",zh:"Layer 2(收窄)"}, text:{en:"AND Interests = Anime / Manga / Character design / RPG (signals IP creation preference)",zh:"AND Interests = Anime / Manga / Character design / RPG(识别 IP 创作偏好)"} },
+        { label:{en:"Layer 3 (age)",zh:"Layer 3(年龄)"}, text:{en:"18–34 primary; test 35–44 separately as scaling tier",zh:"18–34 优先,可独立测试 35–44 段作为扩量补充"} }
+      ],
+      angle: { en: "Lead with character consistency: \"Same character, every scene, every outfit\" — direct hit on the style-drift pain point.", zh: "素材主打\"角色一致性\":\"同一个角色、任意场景、任意服装\" — 直击 style drift 痛点。" }
+    },
+
+    {
+      tag: { en: "ICP #1C", zh: "ICP #1C" },
+      name: { en: "AI Music Video Creators", zh: "AI 音乐视觉创作者" },
+      sub: { en: "Music-driven visual creators", zh: "音乐驱动的视觉创作者" },
+      who: {
+        en: "Indie musicians, TikTok music creators, YouTube music channels, visual artists collaborating with musicians. Want to turn music into compelling AI visuals quickly and affordably.",
+        zh: "独立音乐人、TikTok 音乐创作者、YouTube 音乐频道、与音乐人合作的视觉艺术家。诉求是快速、经济地把音乐转化为视觉内容。"
+      },
+      rows: [
+        [
+          { en:"Industries",zh:"Industries" },
+          { en:"Arts/Entertainment/Sports/Media",zh:"Arts/Entertainment/Sports/Media" },
+          { en:"Concentration of musicians and visual artists",zh:"音乐人 / 视觉艺术家高度集中"}
+        ],
+        [
+          { en:"Job Titles",zh:"Job Titles" },
+          { en:"Musician, Singer, Songwriter, Music Producer, DJ, Video Editor, Independent Artist",zh:"Musician、Singer、Songwriter、Music Producer、DJ、Video Editor、Independent Artist" },
+          { en:"Direct targeting of independent music creators",zh:"精准锁定独立音乐人与音乐内容创作者" }
+        ],
+        [
+          { en:"Music Interests",zh:"Music Interests" },
+          { en:"Electronic, Hip hop, Pop, R&B, Rock, Indie (adjust by campaign)",zh:"Electronic、Hip hop、Pop、R&B、Rock、Indie(根据投放产品调整)" },
+          { en:"Covers indie / electronic / hip-hop creator segments",zh:"覆盖独立音乐 / 电子 / 嘻哈类创作者" }
+        ],
+        [
+          { en:"Topical Interests",zh:"主题兴趣词" },
+          { en:"Spotify, SoundCloud, BandLab, Ableton Live, FL Studio, Logic Pro, Suno, Udio, Music production",zh:"Spotify、SoundCloud、BandLab、Ableton Live、FL Studio、Logic Pro、Suno、Udio、Music production" },
+          { en:"Music tools + AI music tool keyword combination",zh:"音乐工具 + AI 音乐工具关键词组合" }
+        ],
+        [
+          { en:"Behaviors",zh:"Behaviors" },
+          { en:"Page Admins (Entertainment); Early adopters; Apple iPhone (Pro)",zh:"Page Admins(Entertainment)、Early adopters、Apple iPhone(Pro)" },
+          { en:"Already operates entertainment content + open to new tools",zh:"已运营娱乐内容 + 喜欢尝鲜新工具" }
+        ]
+      ],
+      strategy: [
+        { label:{en:"Layer 1 (must-have)",zh:"Layer 1(必选)"}, text:{en:"Interests = Music production / Spotify / Ableton Live / FL Studio / Suno",zh:"Interests = Music production / Spotify / Ableton Live / FL Studio / Suno"} },
+        { label:{en:"Layer 2 (narrow)",zh:"Layer 2(收窄)"}, text:{en:"AND Job Titles = Musician / Music Producer / DJ OR Industries = Arts/Entertainment/Sports/Media",zh:"AND Job Titles = Musician / Music Producer / DJ OR Industries = Arts/Entertainment/Sports/Media"} },
+        { label:{en:"Layer 3 (scale)",zh:"Layer 3(扩量)"}, text:{en:"Run music genre interests in their own ad set for use as Lookalike seed",zh:"单独跑流派兴趣词作为 Lookalike 种子"} }
+      ],
+      angle: { en: "Cost narrative: \"Generate a full music video from one song — at 1/100th the budget of a traditional MV.\"", zh: "性价比叙事:\"一首歌生成一支 MV — 成本只有传统 MV 的 1%。\"" }
+    },
+
+    {
+      tag: { en: "ICP #2", zh: "ICP #2" },
+      name: { en: "Small Businesses & Brands", zh: "中小企业与品牌方" },
+      sub: { en: "DTC brands, founders, marketers, agencies", zh: "DTC 品牌、创业者、营销人员、代理商" },
+      who: {
+        en: "E-commerce brands, startup founders, marketing managers, agencies, social media leads. Goal: scale creative output while cutting production time and cost.",
+        zh: "电商品牌、初创企业创始人、营销经理、代理商、社媒负责人。诉求是用 AI 提升创意产出效率、降低制作成本。"
+      },
+      rows: [
+        [
+          { en:"Job Titles",zh:"Job Titles" },
+          { en:"Marketing Manager, Brand Manager, Founder, CEO, CMO, Growth Marketer, Performance Marketer, Creative Director, E-commerce Manager",zh:"Marketing Manager、Brand Manager、Founder、CEO、CMO、Growth Marketer、Performance Marketer、Creative Director、E-commerce Manager" },
+          { en:"Covers both decision-makers and execution leads",zh:"直接覆盖决策人 + 执行人" }
+        ],
+        [
+          { en:"Industries",zh:"Industries" },
+          { en:"Sales, Business/Finance, Management, Arts/Entertainment/Sports/Media, IT/Technical",zh:"Sales、Business/Finance、Management、Arts/Entertainment/Sports/Media、IT/Technical" },
+          { en:"Brand-side, marketing leads, founders",zh:"覆盖品牌方 / 营销负责人 / 创业者" }
+        ],
+        [
+          { en:"Topical Interests",zh:"主题兴趣词" },
+          { en:"Shopify, Amazon, Etsy, TikTok Shop, Meta Ads, Google Ads, Klaviyo, Mailchimp, HubSpot, Canva, Notion",zh:"Shopify、Amazon、Etsy、TikTok Shop、Meta Ads、Google Ads、Klaviyo、Mailchimp、HubSpot、Canva、Notion" },
+          { en:"Identifies users with active e-commerce / martech stacks",zh:"识别有完整电商 / 营销技术栈的运营者" }
+        ],
+        [
+          { en:"Business Interests",zh:"Business Interests" },
+          { en:"Small business, Entrepreneurship, Marketing, Advertising, E-commerce, Brand management",zh:"Small business、Entrepreneurship、Marketing、Advertising、E-commerce、Brand management" },
+          { en:"Core fit interests",zh:"核心匹配兴趣" }
+        ],
+        [
+          { en:"Behaviors",zh:"Behaviors" },
+          { en:"Page Admins (Business, Retail); Facebook Payments users; Early adopters; Engaged Shoppers",zh:"Page Admins(Business / Retail)、Facebook Payments、Early adopters、Engaged Shoppers" },
+          { en:"Page Admin signal is one of Meta's strongest business-owner indicators",zh:"运营商业页面 = Meta 上识别企业主最强信号之一" }
+        ]
+      ],
+      strategy: [
+        { label:{en:"Layer 1 (must-have)",zh:"Layer 1(必选)"}, text:{en:"Job Titles = Marketing Manager / Founder / CMO / Growth Marketer / E-commerce Manager",zh:"Job Titles = Marketing Manager / Founder / CMO / Growth Marketer / E-commerce Manager"} },
+        { label:{en:"Layer 2 (narrow)",zh:"Layer 2(收窄)"}, text:{en:"AND Industries = Sales / Business/Finance / Management",zh:"AND Industries = Sales / Business/Finance / Management"} },
+        { label:{en:"Layer 3 (boost)",zh:"Layer 3(加权)"}, text:{en:"AND Behaviors = Page Admins (Business, Retail) — strongest business-owner signal",zh:"AND Behaviors = Page Admins(Business / Retail)— 最强的企业主信号"} }
+      ],
+      angle: { en: "Lead with ROI: throughput multipliers, batch ad creative generation, lower CPM through fresher creatives.", zh: "以 ROI 切入:产能倍增、批量生成广告创意、用更新的素材降低 CPM。" }
+    },
+
+    {
+      tag: { en: "ICP #3", zh: "ICP #3" },
+      name: { en: "Film Directors & World Builders", zh: "电影导演与世界观构建者" },
+      sub: { en: "Pre-production rapid prototyping", zh: "前期制作的视觉原型团队" },
+      who: {
+        en: "Professional or aspiring film directors, indie filmmakers, creative directors, storytellers, animation pre-production teams. Use AI for rapid visual prototyping before committing to expensive production.",
+        zh: "专业或新锐的电影导演、独立电影人、创意总监、叙事工作者、动画前期制作团队。在投入大成本制作前用 AI 做视觉原型验证。"
+      },
+      rows: [
+        [
+          { en:"Job Titles",zh:"Job Titles" },
+          { en:"Film Director, Director of Photography, Cinematographer, Producer, Screenwriter, Storyboard Artist, Concept Artist, Animator, VFX Artist, Production Designer",zh:"Film Director、Director of Photography、Cinematographer、Producer、Screenwriter、Storyboard Artist、Concept Artist、Animator、VFX Artist、Production Designer" },
+          { en:"Highly precise role identification",zh:"高度精准的角色识别" }
+        ],
+        [
+          { en:"Fields of Study",zh:"Fields of Study" },
+          { en:"Film Studies, Cinematography, Animation, Visual Effects, Media Production, Fine Arts",zh:"Film Studies、Cinematography、Animation、Visual Effects、Media Production、Fine Arts" },
+          { en:"Educational filter",zh:"学历背景过滤" }
+        ],
+        [
+          { en:"Schools",zh:"Schools" },
+          { en:"USC, AFI, NYU Tisch, CalArts, Royal College of Art",zh:"USC、AFI、NYU Tisch、CalArts、Royal College of Art" },
+          { en:"Top film / art schools",zh:"影视 / 艺术名校" }
+        ],
+        [
+          { en:"Topical Interests",zh:"主题兴趣词" },
+          { en:"Adobe Premiere Pro, DaVinci Resolve, Final Cut Pro, Blender, Unreal Engine, Cinema 4D, ZBrush, Maya, Storyboarding, Concept art, Worldbuilding, Sundance Film Festival",zh:"Adobe Premiere Pro、DaVinci Resolve、Final Cut Pro、Blender、Unreal Engine、Cinema 4D、ZBrush、Maya、Storyboarding、Concept art、Worldbuilding、Sundance Film Festival" },
+          { en:"Professional tools + industry events as interest signals",zh:"专业工具 + 行业事件作为兴趣信号" }
+        ],
+        [
+          { en:"Film Interests",zh:"Film Interests" },
+          { en:"Animated, Sci-fi, Fantasy, Documentary, Drama, Anime",zh:"Animated、Sci-fi、Fantasy、Documentary、Drama、Anime" },
+          { en:"Genre preferences",zh:"类型偏好" }
+        ]
+      ],
+      strategy: [
+        { label:{en:"Layer 1 (must-have)",zh:"Layer 1(必选)"}, text:{en:"Job Titles = Film Director / Concept Artist / Storyboard Artist / Producer / Screenwriter",zh:"Job Titles = Film Director / Concept Artist / Storyboard Artist / Producer / Screenwriter"} },
+        { label:{en:"Layer 2 (tools)",zh:"Layer 2(工具)"}, text:{en:"AND Interests = Blender / Unreal Engine / DaVinci Resolve / ZBrush / Cinema 4D",zh:"AND Interests = Blender / Unreal Engine / DaVinci Resolve / ZBrush / Cinema 4D"} },
+        { label:{en:"Layer 3 (events)",zh:"Layer 3(行业事件)"}, text:{en:"AND Interests = Sundance Film Festival / Independent film / Filmmaking",zh:"AND Interests = Sundance Film Festival / Independent film / Filmmaking"} }
+      ],
+      angle: { en: "Pro-grade language: \"Concept art in minutes. Validate the shot before you burn the budget.\"", zh: "专业级语言:\"分钟级生成概念图。在烧钱拍摄前先验证镜头。\"" }
+    }
+  ],
+
+  notes: [
+    {
+      title: { en: "Platform Limits & Compliance", zh: "Meta 平台限制与合规" },
+      items: [
+        { en: "<strong>Sensitive categories are restricted.</strong> Politics, religion, sexual orientation, health conditions are largely deprecated. Always verify in Ads Manager before launch.", zh: "<strong>敏感类目受限。</strong>政治、宗教、性取向、健康状况等大量选项已下线。投放前以 Ads Manager 实时搜索为准。" },
+        { en: "<strong>Regional limits.</strong> Financial targeting (Income, Net Worth) is US-only. Multicultural Affinity is US-only and heavily reduced.", zh: "<strong>地区限制。</strong>Financial 类(Income / Net Worth) 仅限美国;Multicultural Affinity 也只在美国可用,且选项已大幅缩减。" },
+        { en: "<strong>Special Ad Categories.</strong> Credit/employment/housing/social issues lock you out of most options. OpenArt is generally unaffected.", zh: "<strong>Special Ad Categories。</strong>信贷/招聘/住房/社会议题会强制限定定向。OpenArt 通常不受影响。" },
+        { en: "<strong>Minimum age.</strong> Always set 18+ floor, even when the ICP skews young (#1B).", zh: "<strong>年龄下限。</strong>始终设为 18+,即使 ICP 偏年轻(如 #1B)也不例外。" }
+      ]
+    },
+    {
+      title: { en: "The Stacking Trap", zh: "定向叠加陷阱" },
+      items: [
+        { en: "<strong>AND conditions create intersections.</strong> Each \"Narrow further\" shrinks the audience. Stack too many → below 500k, learning fails, CPM spikes.", zh: "<strong>AND 条件 = 求交集。</strong>每加一个\"Narrow further\"都会收窄受众。叠太多 → 低于 50 万,学习失败,CPM 飙升。" },
+        { en: "<strong>Healthy size.</strong> Keep estimated audience between <strong>1M–50M</strong> per ad set.", zh: "<strong>健康规模。</strong>单 ad set 预估受众保持 <strong>100 万 – 5000 万</strong>之间。" },
+        { en: "<strong>Split, don't stack.</strong> Three ad sets > one ad set with 3 ANDs. Let Meta find the winner.", zh: "<strong>拆分而非叠加。</strong>三个 ad set 优于一个三层 AND。让 Meta 自己挑赢家。" },
+        { en: "<strong>Detailed Targeting Expansion is on by default.</strong> Turn it off in testing; turn on at scale.", zh: "<strong>Detailed Targeting Expansion 默认开启。</strong>测试阶段关闭以读真实信号,放量阶段再打开。" }
+      ]
+    },
+    {
+      title: { en: "ICP Boundaries", zh: "ICP 之间的边界" },
+      items: [
+        { en: "<strong>Never mix ICPs in the same ad set.</strong> #1A cares about output quality; #2 cares about ROI. Mixing dilutes everything.", zh: "<strong>绝不在同一 ad set 内混合 ICP。</strong>#1A 看重出图质量,#2 看重 ROI。混在一起两边都跑不好。" },
+        { en: "<strong>#1A overlaps with #1B and #1C.</strong> Differentiate via creative copy, not via targeting.", zh: "<strong>#1A 与 #1B/#1C 有重叠。</strong>用素材文案区分,而不是定向层面。" },
+        { en: "<strong>Run #2 as a separate campaign.</strong> B2B conversion path differs — different campaign, landing page, conversion event.", zh: "<strong>#2 单独建 campaign。</strong>B 端转化路径不同,需独立 campaign、独立 landing page、独立转化事件。" }
+      ]
+    },
+    {
+      title: { en: "Creative–Targeting Match", zh: "素材与定向匹配" },
+      items: [
+        { en: "<strong>ICP shapes creative, not just targeting.</strong> #3 needs polished concept art / storyboards in the ad. #1B needs same-character-multiple-scenes.", zh: "<strong>ICP 决定素材,不只决定定向。</strong>#3 素材要有概念图 / storyboard 的专业感;#1B 要展示同一角色在多个场景的连续性。" },
+        { en: "<strong>Put high-intent search terms in copy.</strong> Drop ICP search phrases (\"AI character generator\") into headlines for higher CTR.", zh: "<strong>把高意图搜索词放进文案。</strong>把 ICP 文档中的搜索词(\"AI character generator\")直接做成 headline,提升 CTR。" },
+        { en: "<strong>UGC vs product demo.</strong> UGC wins hook rate; demos win conversion rate. Run both.", zh: "<strong>UGC vs 产品演示。</strong>UGC 赢在 hook rate,演示赢在转化率。两类都要跑。" }
+      ]
+    },
+    {
+      title: { en: "Testing Cadence & Budget", zh: "测试节奏与预算" },
+      items: [
+        { en: "<strong>Minimum learning budget.</strong> <strong>Target CPA × 50</strong> daily, for 3–5 days, to clear learning phase.", zh: "<strong>最小学习预算。</strong>每日 <strong>目标 CPA × 50</strong>,持续 3–5 天才能跑过学习期。" },
+        { en: "<strong>Broad first, narrow later.</strong> Week 1: broad targeting, DTE off. Then build Lookalikes from converters.", zh: "<strong>先广后窄。</strong>第一周宽定向 + DTE 关闭;跑出转化人群后再做 Lookalike 收窄。" },
+        { en: "<strong>Lookalikes outperform interests at scale.</strong> 1% LAL on paid users (per country). Need 1,000+ converters as seed.", zh: "<strong>Lookalike 在规模化阶段优于兴趣定向。</strong>用付费用户做 1% LAL(分国家),种子至少 1000+ 转化用户。" },
+        { en: "<strong>Advantage+ in parallel.</strong> Allocate 30–40% to test; keep 60% on traditional ad sets for control.", zh: "<strong>Advantage+ 并行测试。</strong>分配 30–40% 预算测试,保留 60% 在传统 ad set 上保留可控性。" }
+      ]
+    },
+    {
+      title: { en: "Common Mistakes", zh: "常见错误" },
+      items: [
+        { en: "All ICPs in one ad set, reviewing aggregate CPA", zh: "把所有 ICP 塞进一个 ad set,看综合 CPA", bad: true },
+        { en: "Using only \"Artificial intelligence\" as the interest — too broad, pulls news readers", zh: "兴趣词只填\"Artificial intelligence\" — 太宽,拉来一堆 AI 新闻读者", bad: true },
+        { en: "5 layers of AND squeezing the audience below 100k", zh: "5 层 AND 把受众压到 10 万以下", bad: true },
+        { en: "Same landing page and pricing for B2C creators and B2B brands", zh: "C 端创作者与 B 端品牌方共用同一个 landing page 和定价", bad: true },
+        { en: "Ignoring localization — \"filmmaking\" vs \"movie making\" by region", zh: "忽视本地化 — 不同地区对\"filmmaking\" / \"movie making\"偏好不同", bad: true },
+        { en: "Changing budget or targeting before learning phase ends — resets the algorithm", zh: "学习期未结束就改预算或定向 — 直接重置算法学习", bad: true }
+      ]
+    }
+  ]
+};
+
+// ============ RENDER ============
+
+function escapeHTML(s) { return s; } // we trust our own data
+
+function renderTable(tbodyId, data) {
+  const tbody = document.getElementById(tbodyId);
+  tbody.innerHTML = data.map(row => `
+    <tr>
+      <td class="cat" data-en="${row.cat.en}" data-zh="${row.cat.zh}">${row.cat.en}</td>
+      <td class="sub" data-en="${row.sub.en}" data-zh="${row.sub.zh}">${row.sub.en}</td>
+      <td class="opts" data-en="${row.opts.en.replace(/"/g,'&quot;')}" data-zh="${row.opts.zh.replace(/"/g,'&quot;')}">${row.opts.en}</td>
+    </tr>
+  `).join('');
+}
+
+function renderICPs() {
+  const grid = document.getElementById('icp-grid');
+  grid.innerHTML = DATA.icps.map(icp => `
+    <article class="icp-card">
+      <header class="icp-header">
+        <div class="icp-tag">${icp.tag.en} · <span data-en="${icp.sub.en}" data-zh="${icp.sub.zh}">${icp.sub.en}</span></div>
+        <h3 class="icp-name" data-en="${icp.name.en}" data-zh="${icp.name.zh}">${icp.name.en}</h3>
+        <p class="icp-who" data-en="${icp.who.en.replace(/"/g,'&quot;')}" data-zh="${icp.who.zh.replace(/"/g,'&quot;')}">${icp.who.en}</p>
+      </header>
+      <div class="icp-body">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-en="Bucket" data-zh="定向类目">Bucket</th>
+                <th data-en="Recommended" data-zh="推荐选项">Recommended</th>
+                <th data-en="Why" data-zh="选取逻辑">Why</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${icp.rows.map(r => `
+                <tr>
+                  <td class="cat" data-en="${r[0].en}" data-zh="${r[0].zh}">${r[0].en}</td>
+                  <td class="sub" data-en="${r[1].en.replace(/"/g,'&quot;')}" data-zh="${r[1].zh.replace(/"/g,'&quot;')}">${r[1].en}</td>
+                  <td class="opts" data-en="${r[2].en.replace(/"/g,'&quot;')}" data-zh="${r[2].zh.replace(/"/g,'&quot;')}">${r[2].en}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="icp-strategy">
+        <div class="strategy-label" data-en="Stacking Strategy" data-zh="组合策略">Stacking Strategy</div>
+        <ul class="strategy-list">
+          ${icp.strategy.map(s => `
+            <li>
+              <span>
+                <span class="layer-label" data-en="${s.label.en}" data-zh="${s.label.zh}">${s.label.en}</span>
+                <span class="layer-text" data-en="${s.text.en.replace(/"/g,'&quot;')}" data-zh="${s.text.zh.replace(/"/g,'&quot;')}">${s.text.en}</span>
+              </span>
+            </li>
+          `).join('')}
+        </ul>
+        <div class="creative-angle">
+          <strong data-en="Creative Angle" data-zh="素材方向">Creative Angle</strong>
+          <span data-en="${icp.angle.en.replace(/"/g,'&quot;')}" data-zh="${icp.angle.zh.replace(/"/g,'&quot;')}">${icp.angle.en}</span>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+function renderNotes() {
+  const grid = document.getElementById('notes-grid');
+  grid.innerHTML = DATA.notes.map((note, idx) => {
+    const num = String(idx + 1).padStart(2, '0');
+    return `
+      <article class="note-card">
+        <span class="note-num">3.${num}</span>
+        <h3 class="note-title" data-en="${note.title.en}" data-zh="${note.title.zh}">${note.title.en}</h3>
+        <ul class="note-list">
+          ${note.items.map(item => `
+            <li class="${item.bad ? 'bad' : ''}" data-en="${item.en.replace(/"/g,'&quot;')}" data-zh="${item.zh.replace(/"/g,'&quot;')}">${item.en}</li>
+          `).join('')}
+        </ul>
+      </article>
+    `;
+  }).join('');
+}
+
+renderTable('demo-body', DATA.demographics);
+renderTable('int-body', DATA.interests);
+renderTable('beh-body', DATA.behaviors);
+renderICPs();
+renderNotes();
+
+// ============ TABS ============
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    const target = tab.dataset.tab;
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(target).classList.add('active');
+  });
+});
+
+// ============ LANGUAGE ============
+function setLang(lang) {
+  document.documentElement.setAttribute('lang', lang);
+  document.documentElement.setAttribute('data-lang', lang);
+
+  document.querySelectorAll('[data-en]').forEach(el => {
+    const text = el.getAttribute(`data-${lang}`);
+    if (text !== null) el.innerHTML = text;
+  });
+
+  document.querySelectorAll('[data-set-lang]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.setLang === lang);
+  });
+
+  try { localStorage.setItem('openart-lang', lang); } catch(e) {}
+}
+
+document.querySelectorAll('[data-set-lang]').forEach(btn => {
+  btn.addEventListener('click', () => setLang(btn.dataset.setLang));
+});
+
+// Restore saved language
+try {
+  const saved = localStorage.getItem('openart-lang');
+  if (saved === 'zh' || saved === 'en') setLang(saved);
+} catch(e) {}
+</script>
+
+</body>
+</html>
